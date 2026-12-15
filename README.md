@@ -1,0 +1,37 @@
+# Ryan Blackwood · Technical Portfolio
+
+A responsive static portfolio hosted through GitHub Pages. The home page introduces Ryan, highlights three projects, and provides experience, skills, education, and contact information.
+
+## Local development
+
+Use Node.js 22 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:4173. Refresh after editing templates or content. Set the `PORT` environment variable to change the port.
+
+```sh
+npm run check
+npm run preview
+```
+
+The build generates HTML in the repository root. The checked-in HTML is what GitHub Pages serves. Edit `src/templates.js` and `data.js`, then run `npm run build` and commit the generated pages. Edit `styles.css` for the visual design and `app.js` for navigation and gallery interactions. There are no third-party dependencies.
+
+## Content and assets
+
+- `data.js` holds the profile, experience, skills, and restoration gallery.
+- `src/templates.js` contains page templates and conceptual project illustrations.
+- `src/icons.js` contains inline icons.
+- `assets/images/` contains optimized project photos and the portrait.
+- `tests/` verifies content, local links, and simulated interaction behavior.
+
+The repository's existing CAD files and manifest remain available in their original locations. The new site presents a curated overview of the CAD workflow.
+
+## Publishing
+
+The site uses the repository's existing GitHub Pages branch deployment. After editing, run `npm run check`, commit the source and generated HTML, and push to `main`. Check the Pages deployment in the repository's Actions tab.
+
+Review contact information and photos before publishing updates. The portrait is derived from the existing `profile-orb.png` and the restoration photo exports omit EXIF metadata.

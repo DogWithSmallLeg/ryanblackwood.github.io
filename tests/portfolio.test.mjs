@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, access, rm } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { build } from '../scripts/build.mjs';
+import { profile, project, roles, skillGroups } from '../data.js';
+import { home, caseStudy, escape } from '../src/templates.js';
+
+test('profile and project data are complete', () => {
+  assert.ok(profile.name && profile.email.includes('@'));
+  assert.ok(project.gallery.length >= 1);
+  assert.equal(new Set(project.gallery.map(g => g.image)).size, project.gallery.length);
+  assert.ok(roles.every(r => r.company && r.title && r.dates));
+  assert.ok(skillGroups.every(g => g.items.length > 0));
+});
+test('HTML escapes special characters', () => {
+  assert.equal(escape('<a "x">&'), '&lt;a &quot;x&quot;&gt;&amp;');
+});
+test('pages include landmarks and interactive controls', () => {
+  for (const html of [home(), caseStudy()]) {
+    assert.match(html, /<html lang="en">/);
+    assert.equal((html.match(/<h1>/g) || []).length, 1);
+    assert.match(html, /<main id="main">/);
+    assert.match(html, /aria-label="Main navigation"/);
+  }
+  assert.match(caseStudy(), /<dialog/);
+  assert.equal((caseStudy().match(/data-photo=/g) || []).length, project.gallery.length);
+});
+test('build contains all local links, anchors, and image variants', async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), 'portfolio-test-'));
+  try {
+    await build(temp);
+    for (const page of ['index.html','project.html','homelab.html','manufacturing.html']) {
+      const html = await readFile(path.join(temp, page), 'utf8');
+      for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
+        const url = match[1];
+        if (/^(mailto:|https?:)/.test(url)) continue;
+        const [file, anchor] = url.split('#');
+        const target = path.join(temp, file || page);
+        await access(target);
+        if (anchor) {
+          const content = await readFile(target, 'utf8');
+          assert.ok(content.includes(`id="${anchor}"`), `Missing anchor ${url}`);
+        }
+      }
+    }
+    for (const item of project.gallery) {
+      for (const suffix of ['', '-small']) await access(path.join(temp, 'assets/images', item.image + suffix + '.webp'));
+    }
+    await access(path.join(temp, 'assets/images/ryan-blackwood-portrait.webp'));
+  } finally { await rm(temp, { recursive: true, force: true }); }
+});
