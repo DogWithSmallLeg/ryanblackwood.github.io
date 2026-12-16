@@ -27,14 +27,14 @@ export const project = {
 };
 
 export const roles = [
-  { company: 'Detector Electronics', title: 'Material Handler', dates: 'Oct 2024 – Present', detail: 'Support engineering and manufacturing teams producing industrial safety systems. Assisted a Test Engineer for approximately five months with factory acceptance testing, test bench setup, instrumentation validation, and electrical troubleshooting.', tags: ['FAT', '4–20 mA', 'HART', 'EQP'] },
+  { company: 'Detector Electronics', title: 'Material Handler', dates: 'Oct 2024 – Present', detail: 'Support engineering and manufacturing teams producing industrial safety systems. Assisted a Test Engineer for approximately five months with factory acceptance testing, test bench setup, instrumentation validation, and electrical troubleshooting.', tags: ['FAT', '4–20 mA', 'HART'] },
   { company: 'Best Buy', title: 'Warehouse Team Lead', dates: 'Aug 2021 – Apr 2023', detail: 'Led inventory, logistics, and daily workflow execution while supporting operational improvements, productivity, and accuracy.', tags: ['Team leadership', 'Logistics'] },
   { company: 'Geek Squad', title: 'Repair Agent', dates: 'Feb 2020 – Aug 2021', detail: 'Diagnosed and repaired computer hardware and software, then validated functionality.', tags: ['Hardware diagnostics', 'Repair'] },
   { company: 'Geek Squad', title: 'Consultation Agent', dates: 'Jun 2018 – Feb 2020', detail: 'Provided technical troubleshooting, diagnostics, and customer support.', tags: ['Technical support'] }
 ];
 
 export const skillGroups = [
-  { title: 'Controls & instrumentation', items: ['Factory acceptance testing', 'Eagle Quantum Premier', '4–20 mA loops', 'HART / Emerson TREX', 'LonWorks', 'Device wiring & fault simulation'] },
+  { title: 'Controls & instrumentation', items: ['Factory acceptance testing', '4–20 mA loops', 'HART / Emerson TREX', 'Device wiring & fault simulation'] },
   { title: 'Infrastructure & networking', items: ['Proxmox', 'OPNsense', 'VLAN segmentation', 'Routing & VPNs', 'DNS services', 'Virtualized applications'] },
   { title: 'Manufacturing & fabrication', items: ['FreeCAD', 'Resin 3D printing', 'Barcode inventory concepts', 'Manufacturing workflows', 'Electrical troubleshooting', 'Multimeters & power supplies'] }
 ];

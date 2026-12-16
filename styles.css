@@ -212,3 +212,48 @@ body.modal-open { overflow: hidden }
   .power-cover { min-height: 0 }
   .power-cover img { max-height: 390px }
 }
+
+/* CAD collection */
+.model-callout { padding-block: 30px; background: #e7edf9; border-block: 1px solid #cbd6ec }
+.model-callout-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px }
+.model-callout h2 { margin-top: 6px }
+.model-callout p { color: var(--muted); margin-top: 5px }
+.model-library { display: grid; grid-template-columns: minmax(210px,280px) minmax(0,1fr); gap: 22px; padding-block: 28px 60px; align-items: start }
+.model-sidebar, .model-workspace { border: 1px solid var(--line); border-radius: 15px; background: white; min-width: 0 }
+.model-sidebar { padding: 18px }
+.model-sidebar h2, .model-heading h2 { font-size: clamp(24px,3vw,36px); letter-spacing: -.045em }
+.model-filters, .model-controls, .model-files { display: flex; flex-wrap: wrap; gap: 8px }
+.model-filters { margin-top: 14px }
+.model-filters button, .model-controls button, .model-file { border: 1px solid #cbd3e0; border-radius: 8px; padding: 8px 11px; background: white; font-size: 13px; font-weight: 650 }
+.model-filters button[aria-pressed="true"], .model-controls button[aria-pressed="true"] { color: white; background: var(--blue); border-color: var(--blue) }
+.model-group { margin-top: 22px }
+.model-group h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 7px }
+.model-choice { display: flex; flex-direction: column; align-items: flex-start; width: 100%; text-align: left; padding: 10px; margin: 2px 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--ink) }
+.model-choice span { color: var(--muted); font-size: 12px; margin-top: 2px }
+.model-choice:hover, .model-file:hover, .model-controls button:hover:not(:disabled) { background: #edf2fc }
+.model-choice[aria-pressed="true"] { border-color: #9eb2ea; background: #e7edfc }
+.model-workspace { overflow: hidden }
+.model-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px }
+.model-heading h2 { margin-top: 4px }
+.model-badge { border: 1px solid #cbd3e0; border-radius: 20px; padding: 5px 10px; color: var(--muted); font-size: 12px; white-space: nowrap }
+.model-stage { position: relative; height: clamp(340px,43vw,600px); overflow: hidden; background-color: #e9eef7; background-image: linear-gradient(#8c9db72a 1px,transparent 1px),linear-gradient(90deg,#8c9db72a 1px,transparent 1px); background-size: 24px 24px }
+#model-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab }
+#model-canvas:active { cursor: grabbing }
+#model-canvas:focus-visible { outline-offset: -4px }
+.model-status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: var(--muted); pointer-events: none }
+[hidden] { display: none !important }
+.model-controls { padding: 14px 22px 0 }
+.model-controls button:disabled { opacity: .5; cursor: not-allowed }
+.model-help { font-size: 13px; color: var(--muted); padding: 10px 22px 16px }
+.model-details { border-top: 1px solid var(--line); padding: 20px 22px }
+.model-details h3 { font-size: 18px; margin-bottom: 8px }
+.model-details p { color: var(--muted); margin-bottom: 12px }
+.model-stats { font-variant-numeric: tabular-nums; font-size: 13px }
+.model-details .model-help { padding: 12px 0 0; margin: 0 }
+.model-file { display: inline-flex; gap: 9px; align-items: center }
+.model-library noscript { grid-column: 1 / -1 }
+@media (max-width: 850px) {
+  .model-library { grid-template-columns: 1fr }
+  .model-sidebar { max-height: 250px; overflow: auto }
+  .model-callout-inner { align-items: flex-start; flex-direction: column }
+}

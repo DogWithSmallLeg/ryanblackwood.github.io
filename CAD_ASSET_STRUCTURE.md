@@ -1,62 +1,19 @@
-# CAD Asset Structure for Website v4.1
+# CAD library
 
-This package intentionally does **not** bundle large CAD assets. Keep this core website small, then place your CAD files in the paths below.
+The model library at `models.html` reads its catalog from `cad-manifest.json` during the site build. Original files remain under `cad/` in their existing folders.
 
-## Run locally
+## Categories
 
-Browser STL previews use `fetch()`, so run the folder through a local server instead of opening HTML directly:
+- **Tabletop tiles** — the three TileBase meshes and the PowerTile V1 print file.
+- **Car audio** — the mid-speaker mount halves and universal tweeter mount.
+- **Tool organization** — the two socket-tree prototypes.
 
-```bash
-cd Website_v4.1_CAD_Integrated_Core
-python -m http.server 8000
-```
+STL meshes open in the interactive viewer. FreeCAD documents and CTB printer files are download-only. A CTB-only entry has no 3D preview until a corresponding STL is added.
 
-Then open:
+## Add a model
 
-```text
-http://localhost:8000/homelab.html#cad
-```
+1. Place the original files under a project folder in `cad/`.
+2. Add a project to `cad-manifest.json` with a unique `id`, a `family`, title, description, and paths in `files`. Use the keys `stl`, `freecad`, and `ctb` as applicable.
+3. Run `npm run check` and commit the generated HTML with the manifest and assets.
 
-## Required folders and filenames
-
-```text
-cad/
-  BattleTiles/
-    TileBase_L1_v1/
-      TileBase_L1_v1.stl
-      TileBase_L1_v1.FCStd
-    TileBase_L2_v1/
-      TileBase_L2_v1.stl
-      TileBase_L2_v1.FCStd
-    TileBase_L3_v1/
-      TileBase_L3_v1.stl
-      TileBase_L3_v1.FCStd
-    PowerTile_V1/
-      PowerTile_V1.ctb
-
-  CarAudio/
-    Mid_Speaker_Mount/
-      Mid_Speaker_Mount.FCStd
-      Mid_Speaker_Mount-Top.stl
-      Mid_Speaker_Mount-Bottom.stl
-      Mid_Speaker_Mount_Top.ctb
-      Mid_Speaker_Mount_Bottom.ctb
-    Tweeter_Mount_Universal/
-      Tweeter_Mount_Universal.stl
-      Tweeter_Mount_Universal.FCStd
-      Tweeter_Mount_Universal.ctb
-
-  ToolSystems/
-    1-4in_SocketTree_Test/
-      1-4in_SocketTree_Test.stl
-      1-4in_SocketTree_v1.FCStd
-      1-4in_SocketTree_Test.ctb
-    3-8in_SocketTree_Test/
-      3-8in_SocketTree_Test.stl
-      3-8in_SocketTree_Test.FCStd
-      3-8in_SocketTree_Test.ctb
-```
-
-## Where project metadata lives
-
-Edit `cad-manifest.json` to rename projects, change descriptions, or add new CAD files without editing HTML.
+The browser renders STL geometry in native file coordinates. STL does not specify units. Models are loaded only when selected.

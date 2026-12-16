@@ -1,6 +1,6 @@
 # Ryan Blackwood · Technical Portfolio
 
-A responsive static portfolio hosted through GitHub Pages. The home page introduces Ryan, highlights four projects, and provides experience, skills, education, and contact information.
+A responsive static portfolio hosted through GitHub Pages. The home page introduces Ryan, highlights five projects, and provides experience, skills, education, and contact information.
 
 ## Local development
 
@@ -18,7 +18,7 @@ npm run check
 npm run preview
 ```
 
-The build generates HTML in the repository root. The checked-in HTML is what GitHub Pages serves. Edit `src/templates.js` and `data.js`, then run `npm run build` and commit the generated pages. Edit `styles.css` for the visual design and `app.js` for navigation and gallery interactions. There are no third-party dependencies.
+The build generates HTML in the repository root. The checked-in HTML is what GitHub Pages serves. Edit `src/templates.js` and `data.js`, then run `npm run build` and commit the generated pages. Edit `styles.css` for the visual design and `app.js` for navigation and gallery interactions. The 3D viewer uses native WebGL and has no third-party dependencies.
 
 ## Content and assets
 
@@ -29,7 +29,7 @@ The build generates HTML in the repository root. The checked-in HTML is what Git
 - `assets/files/RyanBResume.PDF` is the public résumé linked from the navigation and home page.
 - `tests/` verifies content, local links, and simulated interaction behavior.
 
-The repository's existing CAD files and manifest remain available in their original locations. The new site presents a curated overview of the CAD workflow.
+The 3D library at `models.html` uses `cad-manifest.json` to group files under `cad/`. STL meshes can be orbited, panned, zoomed, and viewed in wireframe. FreeCAD and CTB files are available for download. See `CAD_ASSET_STRUCTURE.md` for adding models.
 
 ## Publishing
 

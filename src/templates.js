@@ -2,7 +2,7 @@ import { profile, project, powerTiles, cavalierAudio, roles, skillGroups } from 
 import { icon } from './icons.js';
 export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e = escape;
-const nav = [['Work','index.html#projects'],['Experience','index.html#experience'],['Skills','index.html#skills'],['About','index.html#about'],['Résumé','assets/files/RyanBResume.PDF']];
+const nav = [['Work','index.html#projects'],['3D library','models.html'],['Experience','index.html#experience'],['Skills','index.html#skills'],['About','index.html#about'],['Résumé','assets/files/RyanBResume.PDF']];
 export function picture(name, alt, cls = '', eager = false) {
   return `<picture><source media="(max-width: 700px)" srcset="assets/images/${e(name)}-small.webp"><img class="${cls}" src="assets/images/${e(name)}.webp" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
@@ -62,6 +62,7 @@ export function home() {
       <article class="small-project"><a class="art-link project-thumbnail" href="cavalier-audio.html" aria-label="View Cavalier car audio project">${picture(cavalierAudio.image,'Speakers assembled with finished black mounts')}</a><div class="small-copy"><div class="category">Automotive · Fabrication</div><h3>${e(cavalierAudio.title)}</h3><p>Measured, printed, and painted custom speaker mounts.</p><a class="inline-link" href="cavalier-audio.html">View project ${icon('arrow',18)}</a></div></article>
     </div>
   </section>
+  <section class="section model-callout"><div class="wrap model-callout-inner"><div>${eyebrow('CAD collection')}<h2>Explore the 3D library</h2><p>Inspect models from the tabletop, car audio, and tool organization projects.</p></div><a class="button primary" href="models.html">Open 3D library ${icon('arrow',18)}</a></div></section>
   <section class="section soft" id="experience"><div class="wrap">
     <div class="section-heading">${eyebrow('Career')}<h2>Work experience</h2><p>Industrial testing, technical support, and operations.</p></div>
     <div class="timeline">${roles.map(r=>`<article class="role"><div class="role-date">${e(r.dates)}</div><div><h3>${e(r.title)}</h3><div class="company">${e(r.company)}</div><p>${e(r.detail)}</p>${tags(r.tags)}</div></article>`).join('')}</div>
@@ -106,6 +107,7 @@ export function technicalProject(kind) {
     <div class="wrap case-content"><div class="technical-art">${network ? networkArt : cadArt}</div>
     <section class="case-overview"><div>${eyebrow('Project overview')}<h2>${network ? 'System architecture' : 'Design workflow'}</h2></div>
     <div class="detail-list">${points.map(([t,d])=>`<article><h3>${e(t)}</h3><p>${e(d)}</p></article>`).join('')}</div></section>
+    ${network ? '' : `<a class="inline-link" href="models.html">Explore the 3D model library ${icon('arrow',18)}</a>`}
     <a class="inline-link" href="index.html#projects">${icon('left',18)} Back to selected work</a></div>`);
 }
 
@@ -135,6 +137,7 @@ export function powerTilesProject() {
       <section class="case-overview"><div>${eyebrow('Product vision')}<h2>Future storefront</h2></div>
         <div><p>The goal is to offer custom tiles and tile sets through an online fantasy board game store. The physical prototypes are an early step toward that larger product line.</p></div>
       </section>
+      <a class="inline-link" href="models.html?model=battletiles-l1">Inspect the tile models ${icon('arrow',18)}</a>
       <a class="inline-link" href="index.html#projects">${icon('left',18)} Back to selected work</a>
     </div>
     <dialog class="lightbox" data-gallery="powertiles" aria-label="PowerTiles photo viewer"><div class="lightbox-top"><span class="photo-count"></span><button type="button" class="lightbox-close" aria-label="Close photo viewer">${icon('close',24)}</button></div>
@@ -169,6 +172,7 @@ export function cavalierAudioProject() {
       <section class="case-overview"><div>${eyebrow('Next steps')}<h2>Electrical and audio installation</h2></div>
         <div><p>The next planned phase is the Big 3 electrical upgrade, followed by speaker and amplifier installation.</p></div>
       </section>
+      <a class="inline-link" href="models.html?model=mid-speaker-top">Inspect the speaker mount models ${icon('arrow',18)}</a>
       <a class="inline-link" href="index.html#projects">${icon('left',18)} Back to selected work</a>
     </div>
     <dialog class="lightbox" data-gallery="cavalier" aria-label="Cavalier car audio photo viewer"><div class="lightbox-top"><span class="photo-count"></span><button type="button" class="lightbox-close" aria-label="Close photo viewer">${icon('close',24)}</button></div>
