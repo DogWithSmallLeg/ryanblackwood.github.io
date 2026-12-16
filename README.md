@@ -25,7 +25,7 @@ The build generates HTML in the repository root. The checked-in HTML is what Git
 - `data.js` holds the profile, experience, skills, and project galleries.
 - `src/templates.js` contains page templates and project pages and conceptual illustrations.
 - `src/icons.js` contains inline icons.
-- `assets/images/` contains optimized project photos and the portrait.
+- `assets/images/` contains optimized project photos and the portrait. Cavalier speaker images have AI-softened backgrounds.
 - `assets/files/RyanBResume.PDF` is the public résumé linked from the navigation and home page.
 - `tests/` verifies content, local links, and simulated interaction behavior.
 

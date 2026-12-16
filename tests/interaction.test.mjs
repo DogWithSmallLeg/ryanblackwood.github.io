@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { project, powerTiles } from '../data.js';
+import { project, powerTiles, cavalierAudio } from '../data.js';
 
 class Element {
   constructor() {
@@ -41,8 +41,8 @@ test('menu and photo viewer respond to user controls', async () => {
   document.querySelectorAll = () => buttons;
   const window = new Element(); window.innerWidth = 390;
   const source = (await readFile(new URL('../app.js', import.meta.url),'utf8'))
-    .replace("import { project, powerTiles } from './data.js';", '');
-  vm.runInNewContext(source, { document, window, project, powerTiles });
+    .replace("import { project, powerTiles, cavalierAudio } from './data.js';", '');
+  vm.runInNewContext(source, { document, window, project, powerTiles, cavalierAudio });
   toggle.fire('click');
   assert.equal(toggle.getAttribute('aria-expanded'),'true');
   assert.ok(nav.classes.has('open'));
@@ -70,11 +70,30 @@ test('PowerTiles viewer uses its own gallery', async () => {
   document.querySelectorAll = () => buttons;
   const window = new Element();
   const source = (await readFile(new URL('../app.js', import.meta.url),'utf8'))
-    .replace("import { project, powerTiles } from './data.js';", '');
-  vm.runInNewContext(source, { document, window, project, powerTiles });
+    .replace("import { project, powerTiles, cavalierAudio } from './data.js';", '');
+  vm.runInNewContext(source, { document, window, project, powerTiles, cavalierAudio });
   buttons[4].fire('click',{preventDefault(){}});
   assert.equal(dialog.querySelector('.lightbox-photo').src,'assets/images/powertiles-workstation.webp');
   dialog.querySelector('.photo-next').fire('click');
   assert.equal(dialog.querySelector('.photo-count').textContent,'1 / 5');
   assert.equal(dialog.querySelector('.lightbox-caption strong').textContent,'Prototype frame');
+});
+
+test('Cavalier viewer uses its own gallery', async () => {
+  const document = new Element();
+  document.body = new Element();
+  const dialog = document.querySelector('.lightbox');
+  dialog.dataset.gallery = 'cavalier';
+  const button = new Element();
+  button.dataset.photo = '0';
+  document.querySelectorAll = () => [button];
+  const window = new Element();
+  const source = (await readFile(new URL('../app.js', import.meta.url),'utf8'))
+    .replace("import { project, powerTiles, cavalierAudio } from './data.js';", '');
+  vm.runInNewContext(source, { document, window, project, powerTiles, cavalierAudio });
+  button.fire('click',{preventDefault(){}});
+  assert.equal(dialog.querySelector('.lightbox-photo').src,'assets/images/cavalier-measurement.webp');
+  dialog.querySelector('.photo-prev').fire('click');
+  assert.equal(dialog.querySelector('.photo-count').textContent,'6 / 6');
+  assert.equal(dialog.querySelector('.lightbox-caption strong').textContent,'Tweeter pair');
 });

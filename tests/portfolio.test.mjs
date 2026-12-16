@@ -4,8 +4,8 @@ import { mkdtemp, readFile, access, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { build } from '../scripts/build.mjs';
-import { profile, project, powerTiles, roles, skillGroups } from '../data.js';
-import { home, caseStudy, powerTilesProject, escape } from '../src/templates.js';
+import { profile, project, powerTiles, cavalierAudio, roles, skillGroups } from '../data.js';
+import { home, caseStudy, powerTilesProject, cavalierAudioProject, escape } from '../src/templates.js';
 
 test('profile and project data are complete', () => {
   assert.ok(profile.name && profile.email.includes('@'));
@@ -18,7 +18,7 @@ test('HTML escapes special characters', () => {
   assert.equal(escape('<a "x">&'), '&lt;a &quot;x&quot;&gt;&amp;');
 });
 test('pages include landmarks and interactive controls', () => {
-  for (const html of [home(), caseStudy(), powerTilesProject()]) {
+  for (const html of [home(), caseStudy(), powerTilesProject(), cavalierAudioProject()]) {
     assert.match(html, /<html lang="en">/);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
     assert.match(html, /<main id="main">/);
@@ -30,12 +30,14 @@ test('pages include landmarks and interactive controls', () => {
   assert.equal((powerTilesProject().match(/data-photo=/g) || []).length, powerTiles.gallery.length);
   assert.match(caseStudy(), /<dialog/);
   assert.equal((caseStudy().match(/data-photo=/g) || []).length, project.gallery.length);
+  assert.match(home(), /href="cavalier-audio.html"/);
+  assert.equal((cavalierAudioProject().match(/data-photo=/g) || []).length, cavalierAudio.gallery.length);
 });
 test('build contains all local links, anchors, and image variants', async () => {
   const temp = await mkdtemp(path.join(os.tmpdir(), 'portfolio-test-'));
   try {
     await build(temp);
-    for (const page of ['index.html','project.html','powertiles.html','homelab.html','manufacturing.html']) {
+    for (const page of ['index.html','project.html','powertiles.html','homelab.html','manufacturing.html','cavalier-audio.html']) {
       const html = await readFile(path.join(temp, page), 'utf8');
       for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
         const url = match[1];
@@ -49,7 +51,7 @@ test('build contains all local links, anchors, and image variants', async () => 
         }
       }
     }
-    for (const item of [...project.gallery, ...powerTiles.gallery]) {
+    for (const item of [...project.gallery, ...powerTiles.gallery, ...cavalierAudio.gallery]) {
       for (const suffix of ['', '-small']) await access(path.join(temp, 'assets/images', item.image + suffix + '.webp'));
     }
     await access(path.join(temp, 'assets/images/ryan-blackwood-portrait.webp'));

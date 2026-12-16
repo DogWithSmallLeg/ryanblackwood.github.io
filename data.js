@@ -51,3 +51,18 @@ export const powerTiles = {
     { image: 'powertiles-workstation', title: 'Resin printing workstation', detail: 'ELEGOO Saturn 16K Ultra resin printer alongside the cleaning and curing station.' }
   ]
 };
+
+export const cavalierAudio = {
+  title: '2002 Chevrolet Cavalier Car Audio',
+  status: 'Mounts finished · Installation planned',
+  description: 'A custom car audio project combining speaker measurements, 3D-printed mounts, and surface finishing for a 2002 Chevrolet Cavalier.',
+  image: 'cavalier-4047',
+  gallery: [
+    { image: 'cavalier-measurement', title: 'Measurement sketch', detail: 'Hand-drawn speaker dimensions used to inform the mount design.' },
+    { image: 'cavalier-4026', title: 'Speaker dimensions', detail: 'The round speaker and its mounting rim before the printed mount stage.' },
+    { image: 'cavalier-4032', title: 'Prototype fit', detail: 'A speaker paired with the printed prototype mount and fasteners.' },
+    { image: 'cavalier-4047', title: 'Finished mounts', detail: 'The prepared and painted black mounts with the speakers assembled.' },
+    { image: 'cavalier-4046', title: 'Tweeter detail', detail: 'A close view of a tweeter and its mounting bracket.' },
+    { image: 'cavalier-4045', title: 'Tweeter pair', detail: 'Both tweeters shown with their brackets.' }
+  ]
+};

@@ -1,4 +1,4 @@
-import { project, powerTiles } from './data.js';
+import { project, powerTiles, cavalierAudio } from './data.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
@@ -19,7 +19,7 @@ window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu
 
 const dialog = document.querySelector('.lightbox');
 if (dialog) {
-  const gallery = dialog.dataset.gallery === 'powertiles' ? powerTiles.gallery : project.gallery;
+  const gallery = ({ powertiles: powerTiles.gallery, cavalier: cavalierAudio.gallery })[dialog.dataset.gallery] || project.gallery;
   let index = 0;
   let opener;
   const photo = dialog.querySelector('.lightbox-photo');

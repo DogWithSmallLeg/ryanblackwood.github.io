@@ -1,4 +1,4 @@
-import { profile, project, powerTiles, roles, skillGroups } from '../data.js';
+import { profile, project, powerTiles, cavalierAudio, roles, skillGroups } from '../data.js';
 import { icon } from './icons.js';
 export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e = escape;
@@ -59,6 +59,7 @@ export function home() {
       <article class="small-project"><a class="art-link project-thumbnail" href="project.html" aria-label="View Taurus restoration">${picture(project.image,'Refurbished Ford Taurus engine bay')}</a><div class="small-copy"><div class="category">Automotive restoration</div><h3>${e(project.title)}</h3><p>Engine rebuild and engine bay refurbishment.</p><a class="inline-link" href="project.html">View project ${icon('arrow',18)}</a></div></article>
       <article class="small-project"><a class="art-link" href="homelab.html" aria-label="View homelab infrastructure">${networkArt}</a><div class="small-copy"><div class="category">Infrastructure</div><h3>Homelab infrastructure</h3><p>Virtualization, network segmentation, routing, and VPN connectivity.</p><a class="inline-link" href="homelab.html">View project ${icon('arrow',18)}</a></div></article>
       <article class="small-project"><a class="art-link" href="manufacturing.html" aria-label="View CAD and additive manufacturing">${cadArt}</a><div class="small-copy"><div class="category">Manufacturing</div><h3>CAD &amp; additive manufacturing</h3><p>Functional component design and resin prototyping workflows.</p><a class="inline-link" href="manufacturing.html">View project ${icon('arrow',18)}</a></div></article>
+      <article class="small-project"><a class="art-link project-thumbnail" href="cavalier-audio.html" aria-label="View Cavalier car audio project">${picture(cavalierAudio.image,'Speakers assembled with finished black mounts')}</a><div class="small-copy"><div class="category">Automotive · Fabrication</div><h3>${e(cavalierAudio.title)}</h3><p>Measured, printed, and painted custom speaker mounts.</p><a class="inline-link" href="cavalier-audio.html">View project ${icon('arrow',18)}</a></div></article>
     </div>
   </section>
   <section class="section soft" id="experience"><div class="wrap">
@@ -140,4 +141,37 @@ export function powerTilesProject() {
       <div class="lightbox-stage"><button type="button" class="photo-prev" aria-label="Previous photo">${icon('left',25)}</button><img class="lightbox-photo" alt=""><button type="button" class="photo-next" aria-label="Next photo">${icon('right',25)}</button></div>
       <div class="lightbox-caption" aria-live="polite"><strong></strong><p></p></div>
     </dialog>`);
+}
+
+export function cavalierAudioProject() {
+  return layout('Cavalier Car Audio | Ryan Blackwood',cavalierAudio.description,`
+    ${caseHeader('Automotive · Fabrication',cavalierAudio.title,cavalierAudio.description)}
+    <div class="wrap case-content">
+      <section class="power-intro" aria-label="Car audio project overview">
+        <div class="power-cover">${picture(cavalierAudio.image,'Speakers assembled with painted custom mounts','',true)}</div>
+        <div class="power-intro-copy"><div class="status"><span></span>${e(cavalierAudio.status)}</div>
+          <h2>Custom speaker mounts</h2>
+          <p>I measured the speakers, printed the mounts, and prepared and painted the finished parts for the Cavalier’s audio upgrade.</p>
+        </div>
+      </section>
+      <section class="case-overview"><div>${eyebrow('Build process')}<h2>From measurements to mounts</h2></div>
+        <div class="detail-list">
+          <article><h3>Measure</h3><p>Recorded speaker dimensions and sketched the mounting geometry.</p></article>
+          <article><h3>Print and fit</h3><p>Printed custom mounts and checked the speaker and fastener fit during the prototype stage.</p></article>
+          <article><h3>Prepare and paint</h3><p>Prepared the printed surfaces and painted the finished mounts black.</p></article>
+        </div>
+      </section>
+      <section class="gallery-section" aria-labelledby="cavalier-gallery-title">
+        <div class="section-heading">${eyebrow('Documentation')}<h2 id="cavalier-gallery-title">Build gallery</h2>
+          <p>Speaker images were AI-edited to soften the backgrounds. Fine hardware details may differ slightly. The measurement sketch is shown as recorded.</p></div>
+        <div class="gallery">${cavalierAudio.gallery.map((g,i)=>`<a class="gallery-item" href="assets/images/${e(g.image)}.webp" data-photo="${i}" aria-label="View ${e(g.title)}"><span class="gallery-image">${picture(g.image,g.detail)}<span class="expand">${icon('expand',18)}</span></span><span class="gallery-caption"><small>${String(i+1).padStart(2,'0')}</small><strong>${e(g.title)}</strong></span></a>`).join('')}</div>
+      </section>
+      <section class="case-overview"><div>${eyebrow('Next steps')}<h2>Electrical and audio installation</h2></div>
+        <div><p>The next planned phase is the Big 3 electrical upgrade, followed by speaker and amplifier installation.</p></div>
+      </section>
+      <a class="inline-link" href="index.html#projects">${icon('left',18)} Back to selected work</a>
+    </div>
+    <dialog class="lightbox" data-gallery="cavalier" aria-label="Cavalier car audio photo viewer"><div class="lightbox-top"><span class="photo-count"></span><button type="button" class="lightbox-close" aria-label="Close photo viewer">${icon('close',24)}</button></div>
+      <div class="lightbox-stage"><button type="button" class="photo-prev" aria-label="Previous photo">${icon('left',25)}</button><img class="lightbox-photo" alt=""><button type="button" class="photo-next" aria-label="Next photo">${icon('right',25)}</button></div>
+      <div class="lightbox-caption" aria-live="polite"><strong></strong><p></p></div></dialog>`);
 }
