@@ -26,6 +26,7 @@ The build generates HTML in the repository root. The checked-in HTML is what Git
 - `src/templates.js` contains page templates and project pages and conceptual illustrations.
 - `src/icons.js` contains inline icons.
 - `assets/images/` contains optimized project photos and the portrait.
+- `assets/files/RyanBResume.PDF` is the public résumé linked from the navigation and home page.
 - `tests/` verifies content, local links, and simulated interaction behavior.
 
 The repository's existing CAD files and manifest remain available in their original locations. The new site presents a curated overview of the CAD workflow.

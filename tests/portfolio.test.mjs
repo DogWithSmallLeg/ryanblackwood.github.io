@@ -24,6 +24,8 @@ test('pages include landmarks and interactive controls', () => {
     assert.match(html, /<main id="main">/);
     assert.match(html, /aria-label="Main navigation"/);
   }
+  assert.match(home(), /id="summary"/);
+  assert.match(home(), /href="assets\/files\/RyanBResume\.PDF"/);
   assert.match(powerTilesProject(), /data-gallery="powertiles"/);
   assert.equal((powerTilesProject().match(/data-photo=/g) || []).length, powerTiles.gallery.length);
   assert.match(caseStudy(), /<dialog/);
@@ -51,5 +53,7 @@ test('build contains all local links, anchors, and image variants', async () => 
       for (const suffix of ['', '-small']) await access(path.join(temp, 'assets/images', item.image + suffix + '.webp'));
     }
     await access(path.join(temp, 'assets/images/ryan-blackwood-portrait.webp'));
+    const resume = await readFile(path.join(temp, 'assets/files/RyanBResume.PDF'));
+    assert.equal(resume.subarray(0, 5).toString(), '%PDF-');
   } finally { await rm(temp, { recursive: true, force: true }); }
 });

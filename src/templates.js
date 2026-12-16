@@ -2,7 +2,7 @@ import { profile, project, powerTiles, roles, skillGroups } from '../data.js';
 import { icon } from './icons.js';
 export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e = escape;
-const nav = [['Work','index.html#projects'],['Experience','index.html#experience'],['Skills','index.html#skills'],['About','index.html#about']];
+const nav = [['Work','index.html#projects'],['Experience','index.html#experience'],['Skills','index.html#skills'],['About','index.html#about'],['Résumé','assets/files/RyanBResume.PDF']];
 export function picture(name, alt, cls = '', eager = false) {
   return `<picture><source media="(max-width: 700px)" srcset="assets/images/${e(name)}-small.webp"><img class="${cls}" src="assets/images/${e(name)}.webp" alt="${e(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
@@ -40,10 +40,10 @@ const cadArt = `<svg class="project-art" viewBox="0 0 480 270" role="img" aria-l
   <ellipse cx="242" cy="102" rx="33" ry="16" fill="#e4ede7"/><path d="m164 177 68 37m17 8 88-46" fill="none" stroke-dasharray="4 5"/></g></svg>`;
 export function home() {
   return layout('Ryan Blackwood | Technical Portfolio',profile.summary,`
-  <section class="hero"><div class="wrap hero-grid">
+  <section class="hero" id="summary"><div class="wrap hero-grid">
     <div class="hero-copy">${eyebrow('Technical portfolio')}<h1>Ryan Blackwood</h1>
     <p class="hero-title">Industrial controls &amp; technical systems</p><p class="hero-summary">${e(profile.summary)}</p>
-    <div class="hero-actions"><a class="button primary" href="#projects">Explore my work ${icon('arrow',18)}</a><a class="button secondary" href="mailto:${e(profile.email)}">${icon('mail',18)} Get in touch</a></div></div>
+    <div class="hero-actions"><a class="button primary" href="#projects">Explore my work ${icon('arrow',18)}</a><a class="button secondary" href="mailto:${e(profile.email)}">${icon('mail',18)} Get in touch</a><a class="button secondary" href="assets/files/RyanBResume.PDF">${icon('download',18)} View résumé</a></div></div>
     <figure class="portrait-card"><div class="portrait-stage"><div class="portrait-disc"></div><img src="assets/images/ryan-blackwood-portrait.webp" alt="Portrait of Ryan Blackwood" fetchpriority="high"></div>
     <figcaption><span class="portrait-location"><span class="location-dot"></span>Bloomington, MN</span><span>Ryan Blackwood</span></figcaption></figure>
   </div></section>
