@@ -38,3 +38,16 @@ export const skillGroups = [
   { title: 'Infrastructure & networking', items: ['Proxmox', 'OPNsense', 'VLAN segmentation', 'Routing & VPNs', 'DNS services', 'Virtualized applications'] },
   { title: 'Manufacturing & fabrication', items: ['FreeCAD', 'Resin 3D printing', 'Barcode inventory concepts', 'Manufacturing workflows', 'Electrical troubleshooting', 'Multimeters & power supplies'] }
 ];
+
+export const powerTiles = {
+  title: 'PowerTiles',
+  status: 'Printed prototypes · Powered mat in design',
+  description: 'A modular tabletop terrain concept with three-part tile bases, planned lighting, and magnetic connections for expandable fantasy environments.',
+  gallery: [
+    { image: 'powertiles-assembled', title: 'Prototype frame', detail: 'A gloved hand holds the tile base with its frame visible.' },
+    { image: 'powertiles-layers', title: 'Three-part base', detail: 'The separated base pieces show the outer plates and central frame.' },
+    { image: 'powertiles-profile', title: 'Side profile', detail: 'The assembled base viewed from the edge.' },
+    { image: 'powertiles-print-batch', title: 'Printed components', detail: 'Several printed tile components laid out after fabrication.' },
+    { image: 'powertiles-workstation', title: 'Resin printing workstation', detail: 'ELEGOO Saturn 16K Ultra resin printer alongside the cleaning and curing station.' }
+  ]
+};

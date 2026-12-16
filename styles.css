@@ -187,3 +187,26 @@ body.modal-open { overflow: hidden }
   html { scroll-behavior: auto }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important }
 }
+
+/* PowerTiles project */
+.power-feature .featured-image { height: clamp(280px, 32vw, 420px); min-height: 0 }
+.power-feature .featured-image img { object-position: center 65% }
+.project-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.project-thumbnail { aspect-ratio: 16/9; overflow: hidden }
+.project-thumbnail picture, .project-thumbnail img { width: 100%; height: 100%; object-fit: cover }
+.power-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); background: white; border: 1px solid var(--line); border-radius: 15px; overflow: hidden }
+.power-cover { background: #e5eaf2; min-height: 330px }
+.power-cover picture, .power-cover img { display: block; width: 100%; height: 100% }
+.power-cover img { max-height: 470px; object-fit: contain }
+.power-intro-copy { padding: clamp(22px,3.5vw,48px); align-self: center }
+.power-intro-copy .status { margin-top: 0 }
+.power-intro-copy h2 { margin-top: 15px; font-size: clamp(29px,3vw,44px) }
+.power-intro-copy p { color: var(--muted); margin-top: 12px }
+@media(max-width: 800px) {
+  .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media(max-width: 620px) {
+  .project-grid, .power-intro { grid-template-columns: 1fr }
+  .power-cover { min-height: 0 }
+  .power-cover img { max-height: 390px }
+}

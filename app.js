@@ -1,4 +1,4 @@
-import { project } from './data.js';
+import { project, powerTiles } from './data.js';
 
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
@@ -19,15 +19,16 @@ window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu
 
 const dialog = document.querySelector('.lightbox');
 if (dialog) {
+  const gallery = dialog.dataset.gallery === 'powertiles' ? powerTiles.gallery : project.gallery;
   let index = 0;
   let opener;
   const photo = dialog.querySelector('.lightbox-photo');
   function showPhoto(next) {
-    index = (next + project.gallery.length) % project.gallery.length;
-    const item = project.gallery[index];
+    index = (next + gallery.length) % gallery.length;
+    const item = gallery[index];
     photo.src = `assets/images/${item.image}.webp`;
     photo.alt = item.detail;
-    dialog.querySelector('.photo-count').textContent = `${index+1} / ${project.gallery.length}`;
+    dialog.querySelector('.photo-count').textContent = `${index+1} / ${gallery.length}`;
     dialog.querySelector('.lightbox-caption strong').textContent = item.title;
     dialog.querySelector('.lightbox-caption p').textContent = item.detail;
   }

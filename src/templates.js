@@ -1,4 +1,4 @@
-import { profile, project, roles, skillGroups } from '../data.js';
+import { profile, project, powerTiles, roles, skillGroups } from '../data.js';
 import { icon } from './icons.js';
 export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e = escape;
@@ -52,10 +52,11 @@ export function home() {
   </div></section>
   <section class="section wrap" id="projects">
     <div class="section-heading">${eyebrow('Portfolio')}<h2>Selected work</h2><p>Explore the projects behind my technical experience.</p></div>
-    <article class="featured"><a class="featured-image" href="project.html" aria-label="View Taurus restoration case study">${picture(project.image,'Refurbished Ford Taurus engine bay')}</a>
-    <div class="featured-copy"><div class="category">Featured case study</div><h3>${e(project.title)}</h3><p>${e(project.description)}</p>
-    <div class="status"><span></span>Engine running · Bodywork planned</div><a class="inline-link" href="project.html">Read case study ${icon('arrow',18)}</a></div></article>
+    <article class="featured power-feature"><a class="featured-image" href="powertiles.html" aria-label="View PowerTiles case study">${picture('powertiles-assembled','PowerTiles prototype frame held in a gloved hand')}</a>
+    <div class="featured-copy"><div class="category">Featured case study · Product design</div><h3>PowerTiles</h3><p>${e(powerTiles.description)}</p>
+    <div class="status"><span></span>${e(powerTiles.status)}</div><a class="inline-link" href="powertiles.html">Read case study ${icon('arrow',18)}</a></div></article>
     <div class="project-grid">
+      <article class="small-project"><a class="art-link project-thumbnail" href="project.html" aria-label="View Taurus restoration">${picture(project.image,'Refurbished Ford Taurus engine bay')}</a><div class="small-copy"><div class="category">Automotive restoration</div><h3>${e(project.title)}</h3><p>Engine rebuild and engine bay refurbishment.</p><a class="inline-link" href="project.html">View project ${icon('arrow',18)}</a></div></article>
       <article class="small-project"><a class="art-link" href="homelab.html" aria-label="View homelab infrastructure">${networkArt}</a><div class="small-copy"><div class="category">Infrastructure</div><h3>Homelab infrastructure</h3><p>Virtualization, network segmentation, routing, and VPN connectivity.</p><a class="inline-link" href="homelab.html">View project ${icon('arrow',18)}</a></div></article>
       <article class="small-project"><a class="art-link" href="manufacturing.html" aria-label="View CAD and additive manufacturing">${cadArt}</a><div class="small-copy"><div class="category">Manufacturing</div><h3>CAD &amp; additive manufacturing</h3><p>Functional component design and resin prototyping workflows.</p><a class="inline-link" href="manufacturing.html">View project ${icon('arrow',18)}</a></div></article>
     </div>
@@ -105,4 +106,38 @@ export function technicalProject(kind) {
     <section class="case-overview"><div>${eyebrow('Project overview')}<h2>${network ? 'System architecture' : 'Design workflow'}</h2></div>
     <div class="detail-list">${points.map(([t,d])=>`<article><h3>${e(t)}</h3><p>${e(d)}</p></article>`).join('')}</div></section>
     <a class="inline-link" href="index.html#projects">${icon('left',18)} Back to selected work</a></div>`);
+}
+
+export function powerTilesProject() {
+  return layout('PowerTiles | Ryan Blackwood',powerTiles.description,`
+    ${caseHeader('Product design · Tabletop gaming',powerTiles.title,powerTiles.description)}
+    <div class="wrap case-content">
+      <section class="power-intro" aria-label="PowerTiles overview">
+        <div class="power-cover">${picture('powertiles-assembled','PowerTiles base with its frame visible','',true)}</div>
+        <div class="power-intro-copy"><div class="status"><span></span>${e(powerTiles.status)}</div>
+          <h2>Modular tabletop environments</h2>
+          <p>PowerTiles is a tabletop terrain project designed to let players connect individual tiles into larger, customizable fantasy environments.</p>
+          <p>The planned system pairs embedded neodymium magnets for tile connections with a powered play mat that would supply LEDs and other immersive electrical features.</p>
+        </div>
+      </section>
+      <section class="case-overview"><div>${eyebrow('Design approach')}<h2>Built for modularity</h2></div>
+        <div class="detail-list">
+          <article><h3>Three-part base</h3><p>Each tile base is designed as three pieces so individual components can be accessed and replaced during repair or iteration.</p></article>
+          <article><h3>Magnetic connections</h3><p>Embedded neodymium magnets are planned to let tiles click together as players expand and rearrange the tabletop.</p></article>
+          <article><h3>Powered play mat</h3><p>The mat is still in design. The goal is to supply power to lighting and other immersive electrical components within the tiles.</p></article>
+        </div>
+      </section>
+      <section class="gallery-section" aria-labelledby="power-gallery-title">
+        <div class="section-heading">${eyebrow('Documentation')}<h2 id="power-gallery-title">Prototype gallery</h2><p>Printed components, assembly views, and the resin printing workstation.</p></div>
+        <div class="gallery">${powerTiles.gallery.map((g,i)=>`<a class="gallery-item" href="assets/images/${e(g.image)}.webp" data-photo="${i}" aria-label="View ${e(g.title)}"><span class="gallery-image">${picture(g.image,g.detail)}<span class="expand">${icon('expand',18)}</span></span><span class="gallery-caption"><small>${String(i+1).padStart(2,'0')}</small><strong>${e(g.title)}</strong></span></a>`).join('')}</div>
+      </section>
+      <section class="case-overview"><div>${eyebrow('Product vision')}<h2>Future storefront</h2></div>
+        <div><p>The goal is to offer custom tiles and tile sets through an online fantasy board game store. The physical prototypes are an early step toward that larger product line.</p></div>
+      </section>
+      <a class="inline-link" href="index.html#projects">${icon('left',18)} Back to selected work</a>
+    </div>
+    <dialog class="lightbox" data-gallery="powertiles" aria-label="PowerTiles photo viewer"><div class="lightbox-top"><span class="photo-count"></span><button type="button" class="lightbox-close" aria-label="Close photo viewer">${icon('close',24)}</button></div>
+      <div class="lightbox-stage"><button type="button" class="photo-prev" aria-label="Previous photo">${icon('left',25)}</button><img class="lightbox-photo" alt=""><button type="button" class="photo-next" aria-label="Next photo">${icon('right',25)}</button></div>
+      <div class="lightbox-caption" aria-live="polite"><strong></strong><p></p></div>
+    </dialog>`);
 }

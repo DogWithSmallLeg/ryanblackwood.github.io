@@ -4,8 +4,8 @@ import { mkdtemp, readFile, access, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { build } from '../scripts/build.mjs';
-import { profile, project, roles, skillGroups } from '../data.js';
-import { home, caseStudy, escape } from '../src/templates.js';
+import { profile, project, powerTiles, roles, skillGroups } from '../data.js';
+import { home, caseStudy, powerTilesProject, escape } from '../src/templates.js';
 
 test('profile and project data are complete', () => {
   assert.ok(profile.name && profile.email.includes('@'));
@@ -18,12 +18,14 @@ test('HTML escapes special characters', () => {
   assert.equal(escape('<a "x">&'), '&lt;a &quot;x&quot;&gt;&amp;');
 });
 test('pages include landmarks and interactive controls', () => {
-  for (const html of [home(), caseStudy()]) {
+  for (const html of [home(), caseStudy(), powerTilesProject()]) {
     assert.match(html, /<html lang="en">/);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
     assert.match(html, /<main id="main">/);
     assert.match(html, /aria-label="Main navigation"/);
   }
+  assert.match(powerTilesProject(), /data-gallery="powertiles"/);
+  assert.equal((powerTilesProject().match(/data-photo=/g) || []).length, powerTiles.gallery.length);
   assert.match(caseStudy(), /<dialog/);
   assert.equal((caseStudy().match(/data-photo=/g) || []).length, project.gallery.length);
 });
@@ -31,7 +33,7 @@ test('build contains all local links, anchors, and image variants', async () => 
   const temp = await mkdtemp(path.join(os.tmpdir(), 'portfolio-test-'));
   try {
     await build(temp);
-    for (const page of ['index.html','project.html','homelab.html','manufacturing.html']) {
+    for (const page of ['index.html','project.html','powertiles.html','homelab.html','manufacturing.html']) {
       const html = await readFile(path.join(temp, page), 'utf8');
       for (const match of html.matchAll(/(?:href|src|srcset)="([^"]+)"/g)) {
         const url = match[1];
@@ -45,7 +47,7 @@ test('build contains all local links, anchors, and image variants', async () => 
         }
       }
     }
-    for (const item of project.gallery) {
+    for (const item of [...project.gallery, ...powerTiles.gallery]) {
       for (const suffix of ['', '-small']) await access(path.join(temp, 'assets/images', item.image + suffix + '.webp'));
     }
     await access(path.join(temp, 'assets/images/ryan-blackwood-portrait.webp'));

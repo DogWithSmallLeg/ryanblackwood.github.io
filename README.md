@@ -1,6 +1,6 @@
 # Ryan Blackwood · Technical Portfolio
 
-A responsive static portfolio hosted through GitHub Pages. The home page introduces Ryan, highlights three projects, and provides experience, skills, education, and contact information.
+A responsive static portfolio hosted through GitHub Pages. The home page introduces Ryan, highlights four projects, and provides experience, skills, education, and contact information.
 
 ## Local development
 
@@ -22,8 +22,8 @@ The build generates HTML in the repository root. The checked-in HTML is what Git
 
 ## Content and assets
 
-- `data.js` holds the profile, experience, skills, and restoration gallery.
-- `src/templates.js` contains page templates and conceptual project illustrations.
+- `data.js` holds the profile, experience, skills, and project galleries.
+- `src/templates.js` contains page templates and project pages and conceptual illustrations.
 - `src/icons.js` contains inline icons.
 - `assets/images/` contains optimized project photos and the portrait.
 - `tests/` verifies content, local links, and simulated interaction behavior.

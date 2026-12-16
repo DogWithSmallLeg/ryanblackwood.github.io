@@ -10,7 +10,7 @@ function rebuild() {
 }
 if (dev) rebuild();
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.webp':'image/webp', '.pdf':'application/pdf' };
-const pages = new Set(['index.html','project.html','homelab.html','manufacturing.html','app.js','data.js','styles.css','favicon.svg']);
+const pages = new Set(['index.html','project.html','powertiles.html','homelab.html','manufacturing.html','app.js','data.js','styles.css','favicon.svg']);
 http.createServer(async (req, res) => {
   try {
     if (!['GET','HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
