@@ -35,4 +35,4 @@ The 3D library at `models.html` uses `cad-manifest.json` to group files under `c
 
 The site uses the repository's existing GitHub Pages branch deployment. After editing, run `npm run check`, commit the source and generated HTML, and push to `main`. Check the Pages deployment in the repository's Actions tab.
 
-Review contact information and photos before publishing updates. The portrait is derived from the existing `profile-orb.png` and the restoration photo exports omit EXIF metadata.
+Review contact information and photos before publishing updates. The portrait and restoration photo exports omit EXIF metadata.

@@ -44,7 +44,7 @@ export function home() {
     <div class="hero-copy">${eyebrow('Technical portfolio')}<h1>Ryan Blackwood</h1>
     <p class="hero-title">Industrial controls &amp; technical systems</p><p class="hero-summary">${e(profile.summary)}</p>
     <div class="hero-actions"><a class="button primary" href="#projects">Explore my work ${icon('arrow',18)}</a><a class="button secondary" href="mailto:${e(profile.email)}">${icon('mail',18)} Get in touch</a><a class="button secondary" href="assets/files/RyanBResume.PDF">${icon('download',18)} View résumé</a></div></div>
-    <figure class="portrait-card"><div class="portrait-stage"><div class="portrait-disc"></div><img src="assets/images/ryan-blackwood-portrait.webp" alt="Portrait of Ryan Blackwood" fetchpriority="high"></div>
+    <figure class="portrait-card"><div class="portrait-stage"><img src="assets/images/ryan-blackwood-portrait.webp" alt="Portrait of Ryan Blackwood" width="880" height="1100" fetchpriority="high"></div>
     <figcaption><span class="portrait-location"><span class="location-dot"></span>Bloomington, MN</span><span>Ryan Blackwood</span></figcaption></figure>
   </div></section>
   <section class="focus-strip" aria-label="Focus areas"><div class="wrap focus-grid">
